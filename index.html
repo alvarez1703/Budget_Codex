@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2efe8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Weekly Budget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Payday: Every Friday</p>
+          <h1>Weekly Budget</h1>
+          <p class="subtle" id="period"></p>
+        </div>
+        <div class="now" id="now"></div>
+      </header>
+
+      <section class="card summary">
+        <div class="row">
+          <label for="budgetInput">Weekly budget</label>
+          <input
+            id="budgetInput"
+            type="number"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
+            placeholder="0.00"
+          />
+        </div>
+
+        <div class="metrics">
+          <div>
+            <span class="label">Spent</span>
+            <span class="value" id="spentAmount">$0.00</span>
+          </div>
+          <div>
+            <span class="label">Remaining</span>
+            <span class="value" id="remainingAmount">$0.00</span>
+          </div>
+          <div>
+            <span class="label">Left</span>
+            <span class="value" id="remainingPercent">0%</span>
+          </div>
+        </div>
+
+        <div class="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="alert hidden" id="alert"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Log purchase</h2>
+          <span class="subtle" id="logHint">Saved locally after every log</span>
+        </div>
+        <form id="expenseForm" class="form">
+          <div class="grid">
+            <label for="merchantInput">Merchant</label>
+            <input id="merchantInput" type="text" required placeholder="Coffee Bar" />
+
+            <label for="amountInput">Amount</label>
+            <input
+              id="amountInput"
+              type="number"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+              required
+              placeholder="4.50"
+            />
+
+            <label for="categoryInput">Category</label>
+            <input
+              id="categoryInput"
+              list="categoryList"
+              placeholder="Groceries"
+            />
+
+            <label for="datetimeInput">Date &amp; time</label>
+            <input id="datetimeInput" type="datetime-local" required />
+          </div>
+
+          <button type="submit" class="primary">Add purchase</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Purchases</h2>
+          <span class="subtle" id="listMeta"></span>
+        </div>
+        <ul class="list" id="expenseList"></ul>
+      </section>
+    </main>
+
+    <datalist id="categoryList">
+      <option value="Groceries"></option>
+      <option value="Dining"></option>
+      <option value="Coffee"></option>
+      <option value="Transit"></option>
+      <option value="Fuel"></option>
+      <option value="Shopping"></option>
+      <option value="Entertainment"></option>
+      <option value="Bills"></option>
+      <option value="Health"></option>
+      <option value="Other"></option>
+    </datalist>
+
+    <template id="expenseTemplate">
+      <li class="expense">
+        <div class="expense-main">
+          <div class="expense-title"></div>
+          <div class="expense-meta"></div>
+        </div>
+        <div class="expense-amount"></div>
+        <div class="expense-actions">
+          <button class="link edit" type="button">Edit</button>
+          <button class="link delete" type="button">Delete</button>
+        </div>
+        <form class="edit-form hidden">
+          <div class="edit-grid">
+            <input name="merchant" type="text" required />
+            <input
+              name="amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+              required
+            />
+            <input name="category" type="text" list="categoryList" />
+            <input name="datetime" type="datetime-local" required />
+          </div>
+          <div class="edit-actions">
+            <button type="submit" class="primary">Save</button>
+            <button class="link cancel" type="button">Cancel</button>
+          </div>
+        </form>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
